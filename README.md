@@ -48,7 +48,15 @@ The first playable game is available at `/games/quiz-master`:
 - Questions and run state are stored in a non-exposed `private` schema.
 - Database RPCs require an authenticated user and verify session ownership.
 
-The two Quiz Master RPCs use narrowly scoped `SECURITY DEFINER` functions because game sessions, profiles and point records are intentionally not writable by players directly. The functions set an empty search path, qualify database objects, verify `auth.uid()`, and are executable only by the authenticated role. The Supabase Security Advisor may report these intentional RPCs for manual review.
+The game RPCs use narrowly scoped `SECURITY DEFINER` functions because game sessions, profiles and point records are intentionally not writable by players directly. The functions set an empty search path, qualify database objects, verify `auth.uid()`, and game RPCs are executable only by the authenticated role. The leaderboard RPC is intentionally public and returns only ranking fields. Review the Supabase Security Advisor findings for these intentional API functions before production launch.
+
+## Speed Challenge and global leaderboard
+- Speed Challenge is available at `/games/speed-challenge`.
+- 10 randomly generated arithmetic rounds (addition, subtraction and multiplication), with an 8-second answer window.
+- Arithmetic answers are stored in the private schema and validated by the database; the client never receives future answers.
+- Completed sessions award XP and virtual points server-side.
+- The global leaderboard is available at `/ranking` and reads a limited public projection of player display name, username, XP, level and completed game count.
+- The leaderboard RPC is intentionally callable without signing in; it returns only those public ranking fields. The two Speed Challenge game RPCs require an authenticated user and verify ownership of each session.
 
 ## Product principles
 - Responsive website for desktop and mobile.
