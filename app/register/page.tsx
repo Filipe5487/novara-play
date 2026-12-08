@@ -1,0 +1,4 @@
+import Link from "next/link";
+export default function RegisterPage() {
+  return <main className="grid min-h-screen place-items-center bg-[#09090b] px-5 text-white"><div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#121218] p-8"><Link href="/" className="text-sm text-zinc-500 hover:text-white">← Voltar</Link><h1 className="mt-8 text-3xl font-black">Entra para o jogo.</h1><p className="mt-2 text-sm text-zinc-400">Criação de conta gratuita. A ligação segura à autenticação será implementada com Supabase.</p><div className="mt-8 rounded-2xl border border-dashed border-white/15 p-5 text-center text-sm text-zinc-500">Registo em preparação</div><p className="mt-6 text-center text-sm text-zinc-500">Já tens conta? <Link className="font-bold text-[#c7f36b]" href="/login">Entrar</Link></p></div></main>;
+}
