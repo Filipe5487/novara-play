@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Gamepad2, Trophy, Zap, Brain, Timer, Puzzle, Sparkles, Menu } from "lucide-react";
+import { ArrowRight, Gamepad2, Trophy, Zap, Brain, Timer, Puzzle, Sparkles } from "lucide-react";
 
 const games = [
   { title: "QUIZ MASTER", category: "CONHECIMENTO", description: "Testa o que sabes. Responde rápido e conquista pontos.", icon: Brain, color: "from-violet-500/25 to-fuchsia-500/5", tag: "POPULAR", href: "/games/quiz-master" },
@@ -21,6 +21,7 @@ export default function Home() {
           <a className="transition hover:text-white" href="#jogos">Jogos</a>
           <a className="transition hover:text-white" href="#como-funciona">Como funciona</a>
           <Link className="transition hover:text-white" href="/ranking">Ranking</Link>
+          <Link className="transition hover:text-white" href="/parcerias">Parcerias</Link>
         </nav>
         <div className="flex items-center gap-3">
           <Link href="/login" className="hidden rounded-full px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:text-white sm:block">Entrar</Link>
@@ -71,7 +72,7 @@ export default function Home() {
 
       <section id="como-funciona" className="mx-auto max-w-7xl px-5 py-20 lg:px-8"><div className="mx-auto max-w-2xl text-center"><p className="text-xs font-black tracking-[.25em] text-[#c7f36b]">SIMPLES ASSIM</p><h2 className="mt-3 text-3xl font-black sm:text-4xl">Joga. Evolui. Conquista.</h2><p className="mt-4 text-sm leading-7 text-zinc-400">O teu progresso acompanha a tua dedicação. Não precisas de pagar para começar.</p></div><div className="mt-12 grid gap-8 md:grid-cols-3">{[{n:"01",t:"Escolhe um jogo",d:"Encontra o desafio que combina com as tuas capacidades."},{n:"02",t:"Supera desafios",d:"Joga com inteligência, melhora os teus resultados e acumula XP."},{n:"03",t:"Sobe no ranking",d:"Acompanha a tua evolução e disputa um lugar entre os melhores."}].map(x=><div key={x.n} className="border-t border-white/10 pt-5"><p className="text-sm font-black text-[#c7f36b]">{x.n}</p><h3 className="mt-4 text-xl font-extrabold">{x.t}</h3><p className="mt-2 text-sm leading-7 text-zinc-500">{x.d}</p></div>)}</div></section>
 
-      <footer className="border-t border-white/8 bg-[#0d0d12]"><div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-8"><div><Brand/><p className="mt-2 text-xs text-zinc-600">Um produto da NOVARA ANGOLA.</p></div><p className="text-xs text-zinc-600">© {new Date().getFullYear()} NOVARA PLAY. Todos os direitos reservados.</p><p className="text-xs font-semibold tracking-widest text-zinc-500">JOGA. EVOLUI. CONQUISTA.</p></div></footer>
+      <footer className="border-t border-white/8 bg-[#0d0d12]"><div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-8"><div><Brand/><p className="mt-2 text-xs text-zinc-600">Um produto da NOVARA ANGOLA.</p></div><p className="text-xs text-zinc-600">© {new Date().getFullYear()} NOVARA PLAY. Todos os direitos reservados.</p><div className="flex flex-wrap gap-4"><Link href="/parcerias" className="text-xs font-semibold text-zinc-400 hover:text-[#c7f36b]">Parcerias e marcas</Link><p className="text-xs font-semibold tracking-widest text-zinc-500">JOGA. EVOLUI. CONQUISTA.</p></div></div></footer>
     </main>
   );
 }
