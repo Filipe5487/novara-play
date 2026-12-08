@@ -65,6 +65,16 @@ The game RPCs use narrowly scoped `SECURITY DEFINER` functions because game sess
 - The global leaderboard is available at `/ranking` and reads a limited public projection of player display name, username, XP, level and completed game count.
 - The leaderboard RPC is intentionally callable without signing in; it returns only those public ranking fields. The two Speed Challenge game RPCs require an authenticated user and verify ownership of each session.
 
+## Founder administration and financial records
+- The private founder panel is available at `/admin`.
+- The first authenticated founder account must be explicitly allowlisted in `private.admin_users` using the user's Auth UUID in the Supabase SQL Editor. The admin page displays the exact one-time SQL statement for the currently signed-in account if access has not been granted.
+- The panel uses server-validated RPC functions. Finance records are stored in the non-exposed `private.finance_entries` table; browser roles have no direct table privileges.
+- Only allowlisted administrators can read the overview or create financial entries. The overview separates confirmed income, confirmed expenses, pending movements, operating result, registered players and activity.
+- Financial entries are manual internal records in AOA/Kz. This is not certified invoicing, a bank ledger, a payment gateway or an automated revenue feed.
+- Advertising, sponsorships, Premium subscriptions and digital purchases are future business lines and are not active revenue until implemented and actually sold.
+- Operating result is not net profit or founder cash available: taxes, fees, founder compensation and any unrecorded operating costs must still be considered.
+- No deposits, cash withdrawals, paid tournaments or cash prizes are enabled in this version.
+
 ## Business model and founder revenue
 NOVARA PLAY is intended to become a commercial product of NOVARA ANGOLA. The founder's future revenue is expected to come from platform income after operating costs and taxes, and any owner compensation or profit distribution must follow the company's legal and accounting structure. Potential revenue streams include sponsored challenges and brand placements, advertising, optional Premium subscriptions, cosmetic digital purchases and commercial partnerships. These features are planned, not currently active or generating revenue. Any paid feature, advertising arrangement or prize mechanism will be introduced only after applicable legal, regulatory, payment-provider and consumer-protection requirements are validated.
 
