@@ -8,20 +8,38 @@ NOVARA PLAY is a responsive, skill-based gaming platform by NOVARA ANGOLA. The i
 - Next.js App Router
 - React + TypeScript
 - Tailwind CSS
-- Supabase (planned for authentication and database)
+- Supabase Auth and PostgreSQL
 - Progressive Web App (planned)
 
 ## Getting started
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
+
+Set these variables in `.env.local`:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+Never put a Supabase secret/service-role key in browser code or commit it to GitHub. The local `.env.local` file is ignored by Git.
+
+## Supabase database
+The initial database migration creates:
+- `profiles` — player profile, XP and level
+- `games` — available games
+- `game_sessions` — game session history
+- `point_ledger` — auditable virtual-points history
+- `rewards` — virtual rewards catalogue
+- `reward_redemptions` — player reward requests
+
+Row Level Security is enabled on all six tables. Players can read their own profile/history; virtual point and reward records are not writable directly from the browser. Game and reward catalogues expose only active entries.
 
 ## Product principles
 - Responsive website for desktop and mobile.
 - Free-to-play at launch; no deposits or cash wagering.
 - XP and virtual progression are separate from money.
-- Real-money prizes or deposits remain disabled until legal, regulatory and financial validation is completed.
+- Real-money prizes, deposits and withdrawals remain disabled until legal, regulatory and financial validation is completed.
 
 ## Initial roadmap
 1. Responsive landing page and game center.
@@ -29,6 +47,6 @@ npm run dev
 3. Authentication and player profiles.
 4. XP, achievements, leaderboard and game history.
 5. Admin dashboard and moderation.
-6. Supabase integration and PWA support.
+6. PWA support.
 
 A product of NOVARA ANGOLA.
