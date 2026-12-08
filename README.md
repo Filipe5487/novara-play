@@ -84,6 +84,14 @@ The game RPCs use narrowly scoped `SECURITY DEFINER` functions because game sess
 - The payment RPC checks the founder/admin allowlist, campaign state and contract balance. The browser has no direct access to the private payment table.
 - Payment records are manual confirmations by an administrator; this is not a bank reconciliation or payment-provider integration.
 
+## Public commercial partnerships
+- Public company-facing page: `/parcerias`, linked from the home page navigation and footer.
+- Prospective partners can submit company name, contact, email, phone, interest type and a short proposal.
+- Requests are stored in `public.sponsor_leads`. RLS permits anonymous/authenticated INSERT only; browser roles cannot SELECT the table.
+- Founder workspace: `/admin/leads`. The page reads and updates leads only through allowlist-checked RPC functions; anonymous execution is revoked.
+- Lead statuses: new, contacted, qualified, closed and spam.
+- The form is an enquiry intake, not a signed sponsorship agreement or a guarantee of advertising inventory, audience reach or campaign results.
+
 ## Business model and founder revenue
 NOVARA PLAY is intended to become a commercial product of NOVARA ANGOLA. The founder's future revenue is expected to come from platform income after operating costs and taxes, and any owner compensation or profit distribution must follow the company's legal and accounting structure. Potential revenue streams include sponsored challenges and brand placements, advertising, optional Premium subscriptions, cosmetic digital purchases and commercial partnerships. These features are planned, not currently active or generating revenue. Any paid feature, advertising arrangement or prize mechanism will be introduced only after applicable legal, regulatory, payment-provider and consumer-protection requirements are validated.
 
