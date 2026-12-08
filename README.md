@@ -75,6 +75,15 @@ The game RPCs use narrowly scoped `SECURITY DEFINER` functions because game sess
 - Operating result is not net profit or founder cash available: taxes, fees, founder compensation and any unrecorded operating costs must still be considered.
 - No deposits, cash withdrawals, paid tournaments or cash prizes are enabled in this version.
 
+## Sponsorship and advertising management
+- Private commercial workspace: `/admin/monetization`.
+- Register sponsor prospects and their contact information, then create campaigns with placement type, contract value, dates and commercial status.
+- Campaign contract values are kept separate from received income.
+- For approved campaigns, an administrator can record partial or full payments by bank transfer, Multicaixa Express, cash or another method.
+- Each recorded payment is written atomically to the private sponsorship-payment ledger and to `private.finance_entries` as confirmed income. The dashboard shows paid-to-date, outstanding balance and payment history.
+- The payment RPC checks the founder/admin allowlist, campaign state and contract balance. The browser has no direct access to the private payment table.
+- Payment records are manual confirmations by an administrator; this is not a bank reconciliation or payment-provider integration.
+
 ## Business model and founder revenue
 NOVARA PLAY is intended to become a commercial product of NOVARA ANGOLA. The founder's future revenue is expected to come from platform income after operating costs and taxes, and any owner compensation or profit distribution must follow the company's legal and accounting structure. Potential revenue streams include sponsored challenges and brand placements, advertising, optional Premium subscriptions, cosmetic digital purchases and commercial partnerships. These features are planned, not currently active or generating revenue. Any paid feature, advertising arrangement or prize mechanism will be introduced only after applicable legal, regulatory, payment-provider and consumer-protection requirements are validated.
 
@@ -89,7 +98,7 @@ NOVARA PLAY is intended to become a commercial product of NOVARA ANGOLA. The fou
 2. Quiz Master, Speed Challenge and Brain Master.
 3. Authentication and player profiles.
 4. XP, achievements, leaderboard and game history.
-5. Admin dashboard, financial reporting, monetization controls and moderation.
+5. Admin dashboard, sponsorships, financial reporting, monetization controls and moderation.
 6. PWA support.
 
 A product of NOVARA ANGOLA.
