@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowLeft, Gamepad2 } from "lucide-react";
 
 const titles: Record<string, string> = {
-  "quiz-master": "QUIZ MASTER",
   "speed-challenge": "SPEED CHALLENGE",
   "brain-master": "BRAIN MASTER",
 };
