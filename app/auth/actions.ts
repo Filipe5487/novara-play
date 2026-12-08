@@ -30,7 +30,9 @@ export async function registerAction(_state: AuthState, formData: FormData): Pro
   const username = String(formData.get('username') ?? '').trim().toLowerCase()
   const email = String(formData.get('email') ?? '').trim().toLowerCase()
   const password = String(formData.get('password') ?? '')
+  const acceptedTerms = formData.get('accept_terms') === 'on'
 
+  if (!acceptedTerms) return { error: 'Tens de aceitar os Termos de Utilização e a Política de Privacidade.' }
   if (displayName.length < 2) return { error: 'Indica o teu nome (pelo menos 2 caracteres).' }
   if (!/^[a-z0-9_]{3,20}$/.test(username)) return { error: 'O nome de jogador deve ter 3–20 caracteres: letras, números ou _.' }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Indica um e-mail válido.' }
