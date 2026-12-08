@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Building2, ExternalLink, Mail, Phone, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Building2, Mail, Phone, RefreshCw, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Lead={id:string;business_name:string;contact_name:string;email:string;phone:string;interest:string;message:string;status:string;created_at:string};
