@@ -8,6 +8,8 @@ export type AuthState = { error?: string; success?: string }
 export async function loginAction(_state: AuthState, formData: FormData): Promise<AuthState> {
   const email = String(formData.get('email') ?? '').trim().toLowerCase()
   const password = String(formData.get('password') ?? '')
+  const requestedNext = String(formData.get('next') ?? '')
+  const next = requestedNext.startsWith('/') && !requestedNext.startsWith('//') ? requestedNext : '/dashboard'
 
   if (!email || !password) return { error: 'Preenche o e-mail e a palavra-passe.' }
 
@@ -20,7 +22,7 @@ export async function loginAction(_state: AuthState, formData: FormData): Promis
       : 'Não foi possível iniciar sessão. Verifica os teus dados e tenta novamente.' }
   }
 
-  redirect('/dashboard')
+  redirect(next)
 }
 
 export async function registerAction(_state: AuthState, formData: FormData): Promise<AuthState> {
