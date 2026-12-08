@@ -6,11 +6,12 @@ import { loginAction, type AuthState } from '@/app/auth/actions'
 
 const initialState: AuthState = {}
 
-export default function LoginForm() {
+export default function LoginForm({ next = '/dashboard' }: { next?: string }) {
   const [state, action, pending] = useActionState(loginAction, initialState)
 
   return (
     <form action={action} className="mt-8 space-y-5">
+      <input type="hidden" name="next" value={next} />
       <label className="block text-sm font-medium text-zinc-300">E-mail
         <input name="email" type="email" autoComplete="email" required className="mt-2 w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-[#c7f36b]" placeholder="nome@email.com" />
       </label>
