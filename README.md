@@ -50,6 +50,13 @@ The first playable game is available at `/games/quiz-master`:
 
 The game RPCs use narrowly scoped `SECURITY DEFINER` functions because game sessions, profiles and point records are intentionally not writable by players directly. The functions set an empty search path, qualify database objects, verify `auth.uid()`, and game RPCs are executable only by the authenticated role. The leaderboard RPC is intentionally public and returns only ranking fields. Review the Supabase Security Advisor findings for these intentional API functions before production launch.
 
+## Brain Master
+- Brain Master is available at `/games/brain-master`.
+- 10 randomized number-pattern challenges with a 15-second answer window.
+- Correct answers and hints are stored in the non-exposed `private` schema and revealed only after submission.
+- The database validates answers, checks the timer and session ownership, then awards XP and virtual points atomically.
+- The game RPCs are executable only by authenticated users.
+
 ## Speed Challenge and global leaderboard
 - Speed Challenge is available at `/games/speed-challenge`.
 - 10 randomly generated arithmetic rounds (addition, subtraction and multiplication), with an 8-second answer window.
@@ -57,6 +64,9 @@ The game RPCs use narrowly scoped `SECURITY DEFINER` functions because game sess
 - Completed sessions award XP and virtual points server-side.
 - The global leaderboard is available at `/ranking` and reads a limited public projection of player display name, username, XP, level and completed game count.
 - The leaderboard RPC is intentionally callable without signing in; it returns only those public ranking fields. The two Speed Challenge game RPCs require an authenticated user and verify ownership of each session.
+
+## Business model and founder revenue
+NOVARA PLAY is intended to become a commercial product of NOVARA ANGOLA. The founder's future revenue is expected to come from platform income after operating costs and taxes, and any owner compensation or profit distribution must follow the company's legal and accounting structure. Potential revenue streams include sponsored challenges and brand placements, advertising, optional Premium subscriptions, cosmetic digital purchases and commercial partnerships. These features are planned, not currently active or generating revenue. Any paid feature, advertising arrangement or prize mechanism will be introduced only after applicable legal, regulatory, payment-provider and consumer-protection requirements are validated.
 
 ## Product principles
 - Responsive website for desktop and mobile.
@@ -69,7 +79,7 @@ The game RPCs use narrowly scoped `SECURITY DEFINER` functions because game sess
 2. Quiz Master, Speed Challenge and Brain Master.
 3. Authentication and player profiles.
 4. XP, achievements, leaderboard and game history.
-5. Admin dashboard and moderation.
+5. Admin dashboard, financial reporting, monetization controls and moderation.
 6. PWA support.
 
 A product of NOVARA ANGOLA.
