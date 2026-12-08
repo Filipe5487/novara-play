@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 
 const interests = ["Patrocínio de jogos","Publicidade na plataforma","Parceria comercial","Outro"] as const;
 export default function PartnershipsPage() {
- const [form,setForm]=useState({business_name:"",contact_name:"",email:"",phone:"",interest:interests[0],message:"",website:""});
+ const [form,setForm]=useState<{business_name:string;contact_name:string;email:string;phone:string;interest:typeof interests[number];message:string;website:string}>({business_name:"",contact_name:"",email:"",phone:"",interest:interests[0],message:"",website:""});
  const [loading,setLoading]=useState(false); const [result,setResult]=useState<"success"|"error"|null>(null);
  async function submit(e:FormEvent<HTMLFormElement>) {
   e.preventDefault(); if(form.website)return; setLoading(true);setResult(null);
