@@ -36,7 +36,19 @@ The initial database migration creates:
 - `rewards` — virtual rewards catalogue
 - `reward_redemptions` — player reward requests
 
-Row Level Security is enabled on all six tables. Players can read their own profile/history; player-editable profile fields are limited, XP/level cannot be changed by players, and virtual point and reward records are not writable directly from the browser. A database trigger creates each profile after signup. Game and reward catalogues expose only active entries.
+Row Level Security is enabled on all six public tables. Players can read their own profile/history; player-editable profile fields are limited, XP/level cannot be changed by players, and virtual point and reward records are not writable directly from the browser. A database trigger creates each profile after signup. Game and reward catalogues expose only active entries.
+
+## Quiz Master
+The first playable game is available at `/games/quiz-master`:
+- 10 random questions from a 20-question Portuguese-language question bank.
+- Four answer options and a 25-second answer window.
+- Server-side answer validation; correct answers are never sent to the browser before submission.
+- Each completed game records the score and awards XP and virtual points.
+- XP and level updates happen inside the database transaction, not in client code.
+- Questions and run state are stored in a non-exposed `private` schema.
+- Database RPCs require an authenticated user and verify session ownership.
+
+The two Quiz Master RPCs use narrowly scoped `SECURITY DEFINER` functions because game sessions, profiles and point records are intentionally not writable by players directly. The functions set an empty search path, qualify database objects, verify `auth.uid()`, and are executable only by the authenticated role. The Supabase Security Advisor may report these intentional RPCs for manual review.
 
 ## Product principles
 - Responsive website for desktop and mobile.
