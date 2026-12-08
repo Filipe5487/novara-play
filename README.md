@@ -19,21 +19,24 @@ npm run dev
 ```
 
 Set these variables in `.env.local`:
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `NEXT_PUBLIC_SUPABASE_URL` — project URL.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — publishable key from Supabase Project Settings → API Keys.
+- `NEXT_PUBLIC_SITE_URL` — local URL during development; set this to the deployed website URL before production.
+
+In Supabase Authentication → URL Configuration, add your website origin and the callback URL `/auth/confirm` to the allowed redirect URLs. Email confirmation should be enabled for production.
 
 Never put a Supabase secret/service-role key in browser code or commit it to GitHub. The local `.env.local` file is ignored by Git.
 
 ## Supabase database
 The initial database migration creates:
-- `profiles` — player profile, XP and level
+- `profiles` — player profile, XP and level (created automatically when a user signs up)
 - `games` — available games
 - `game_sessions` — game session history
 - `point_ledger` — auditable virtual-points history
 - `rewards` — virtual rewards catalogue
 - `reward_redemptions` — player reward requests
 
-Row Level Security is enabled on all six tables. Players can read their own profile/history; virtual point and reward records are not writable directly from the browser. Game and reward catalogues expose only active entries.
+Row Level Security is enabled on all six tables. Players can read their own profile/history; player-editable profile fields are limited, XP/level cannot be changed by players, and virtual point and reward records are not writable directly from the browser. A database trigger creates each profile after signup. Game and reward catalogues expose only active entries.
 
 ## Product principles
 - Responsive website for desktop and mobile.
