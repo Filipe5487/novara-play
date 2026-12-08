@@ -5,6 +5,7 @@ export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request })
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+
   if (!url || !key) return response
 
   const supabase = createServerClient(url, key, {
@@ -19,13 +20,33 @@ export async function middleware(request: NextRequest) {
   })
 
   const { data } = await supabase.auth.getClaims()
-  const protectedPath = request.nextUrl.pathname.startsWith('/dashboard') || request.nextUrl.pathname.startsWith('/admin')
+  const protectedPath =
+    request.nextUrl.pathname.startsWith('/dashboard') ||
+    request.nextUrl.pathname.startsWith('/admin')
+
   if (protectedPath && !data?.claims) {
     const destination = request.nextUrl.clone()
     destination.pathname = '/login'
-    destination.searchParams.set('next', request.nextUrl.pathname)
-    return NextResponse.redirect(destination)
+    destination.search = ''
+    destination.searchParams.set(
+      'next',
+      request.nextUrl.pathname + request.nextUrl.search,
+    )
+
+    const redirectResponse = NextResponse.redirect(destination)
+
+    // Preserve refreshed Supabase cookies and cache headers on redirects.
+    response.cookies.getAll().forEach(({ name, value, ...options }) => {
+      redirectResponse.cookies.set(name, value, options)
+    })
+    for (const header of ['cache-control', 'expires', 'pragma']) {
+      const value = response.headers.get(header)
+      if (value) redirectResponse.headers.set(header, value)
+    }
+
+    return redirectResponse
   }
+
   return response
 }
 
